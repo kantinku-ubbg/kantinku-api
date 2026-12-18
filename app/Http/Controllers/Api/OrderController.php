@@ -216,16 +216,28 @@ class OrderController extends Controller
     {
         $this->authorizeAccess($request, $order);
 
-        if (! in_array($order->status, ['pending', 'paid'], true)) {
-            return ApiResponse::error('Pesanan dengan status ini tidak bisa dibatalkan.', 422);
-        }
+        return DB::transaction(function () use ($order) {
+            $order = Order::query()->lockForUpdate()->findOrFail($order->id);
 
-        $order->update(['status' => 'cancelled']);
+            if (! in_array($order->status, ['pending', 'paid'], true)) {
+                return ApiResponse::error('Pesanan dengan status ini tidak bisa dibatalkan.', 422);
+            }
 
-        return ApiResponse::success(
-            new OrderResource($order->fresh()->load(['user', 'items.menu'])),
-            'Pesanan berhasil dibatalkan.'
-        );
+            foreach ($order->items()->orderBy('menu_id')->get() as $item) {
+                $menu = Menu::query()
+                    ->lockForUpdate()
+                    ->findOrFail($item->menu_id);
+
+                $menu->increment('stock', $item->quantity);
+            }
+
+            $order->update(['status' => 'cancelled']);
+
+            return ApiResponse::success(
+                new OrderResource($order->fresh()->load(['user', 'items.menu'])),
+                'Pesanan berhasil dibatalkan.'
+            );
+        });
     }
 
     public function destroy(Request $request, Order $order): JsonResponse
