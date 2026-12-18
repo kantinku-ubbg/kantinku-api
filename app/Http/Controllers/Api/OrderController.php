@@ -152,22 +152,43 @@ class OrderController extends Controller
             return ApiResponse::error('Item tidak termasuk dalam pesanan ini.', 422);
         }
 
-        if ($order->status !== 'pending') {
-            return ApiResponse::error('Item hanya bisa diubah saat pesanan masih pending.', 422);
-        }
+        return DB::transaction(function () use ($request, $order, $item) {
+            $order = Order::query()->lockForUpdate()->findOrFail($order->id);
 
-        $quantity = $request->integer('quantity');
-        $item->update([
-            'quantity' => $quantity,
-            'subtotal' => $item->price * $quantity,
-        ]);
+            if ($order->status !== 'pending') {
+                return ApiResponse::error('Item hanya bisa diubah saat pesanan masih pending.', 422);
+            }
 
-        $order->recalculateTotal();
+            $item = $order->items()->lockForUpdate()->findOrFail($item->id);
+            $menu = Menu::query()->lockForUpdate()->findOrFail($item->menu_id);
 
-        return ApiResponse::success(
-            new OrderResource($order->fresh()->load(['user', 'items.menu'])),
-            'Item pesanan berhasil diperbarui.'
-        );
+            $quantity = $request->integer('quantity');
+            $difference = $quantity - $item->quantity;
+
+            if ($difference > 0 && (!$menu->is_available || $menu->stock < $difference)) {
+                return ApiResponse::error('Stok tidak mencukupi.', 422, [
+                    'quantity' => ['Jumlah melebihi stok yang tersedia.'],
+                ]);
+            }
+
+            if ($difference > 0) {
+                $menu->decrement('stock', $difference);
+            } elseif ($difference < 0) {
+                $menu->increment('stock', abs($difference));
+            }
+
+            $item->update([
+                'quantity' => $quantity,
+                'subtotal' => $item->price * $quantity,
+            ]);
+
+            $order->recalculateTotal();
+
+            return ApiResponse::success(
+                new OrderResource($order->fresh()->load(['user', 'items.menu'])),
+                'Item pesanan berhasil diperbarui.'
+            );
+        });
     }
 
     public function removeItem(Request $request, Order $order, OrderItem $item): JsonResponse
