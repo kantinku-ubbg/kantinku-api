@@ -111,37 +111,62 @@ class OrderController extends Controller
     {
         $this->authorizeAccess($request, $order);
 
-        if ($order->status !== 'pending') {
-            return ApiResponse::error('Item hanya bisa ditambah saat pesanan masih pending.', 422, [
-                'order' => ['Status pesanan saat ini: '.$order->status],
-            ]);
-        }
+        return DB::transaction(function () use ($request, $order) {
+            $order = Order::query()->lockForUpdate()->findOrFail($order->id);
+            if ($order->status !== 'pending') {
+                return ApiResponse::error('Item hanya bisa ditambah saat pesanan masih pending.', 422, [
+                    'order' => ['Status pesanan saat ini: '.$order->status],
+                ]);
+            }
 
-        $items = collect($request->input('items'));
-        $menus = Menu::query()->whereIn('id', $items->pluck('menu_id'))->get()->keyBy('id');
+            $items = collect($request->validated('items'));
+            $menuIds = $items->pluck('menu_id')->all();
+            $existingItems = $order->items()->whereIn('menu_id', $menuIds)
+                ->lockForUpdate()->get()->keyBy('menu_id');
+            $menus = Menu::query()->whereIn('id', $menuIds)->orderBy('id')
+                ->lockForUpdate()->get()->keyBy('id');
 
-        DB::transaction(function () use ($order, $items, $menus) {
+            // Validate every requested change before writing anything.
             foreach ($items as $item) {
                 $menu = $menus->get($item['menu_id']);
-                $subtotal = $menu->price * $item['quantity'];
+                $existing = $existingItems->get($item['menu_id']);
+                $difference = $item['quantity'] - ($existing?->quantity ?? 0);
+
+                if (! $menu || ($difference > 0 && (! $menu->is_available || $menu->stock < $difference))) {
+                    return ApiResponse::error('Menu tidak tersedia atau stok tidak mencukupi.', 422, [
+                        'items' => ['Jumlah melebihi stok atau menu tidak tersedia.'],
+                    ]);
+                }
+            }
+
+            foreach ($items as $item) {
+                $menu = $menus->get($item['menu_id']);
+                $existing = $existingItems->get($menu->id);
+                $difference = $item['quantity'] - ($existing?->quantity ?? 0);
+
+                if ($difference > 0) {
+                    $menu->decrement('stock', $difference);
+                } elseif ($difference < 0) {
+                    $menu->increment('stock', abs($difference));
+                }
 
                 $order->items()->updateOrCreate(
                     ['menu_id' => $menu->id],
                     [
                         'quantity' => $item['quantity'],
                         'price' => $menu->price,
-                        'subtotal' => $subtotal,
+                        'subtotal' => $menu->price * $item['quantity'],
                     ],
                 );
             }
 
             $order->recalculateTotal();
-        });
 
-        return ApiResponse::success(
-            new OrderResource($order->fresh()->load(['user', 'items.menu'])),
-            'Item pesanan berhasil ditambahkan.'
-        );
+            return ApiResponse::success(
+                new OrderResource($order->fresh()->load(['user', 'items.menu'])),
+                'Item pesanan berhasil ditambahkan.'
+            );
+        });
     }
 
     public function updateItem(UpdateOrderItemRequest $request, Order $order, OrderItem $item): JsonResponse
