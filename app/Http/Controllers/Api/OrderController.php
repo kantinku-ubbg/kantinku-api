@@ -224,17 +224,27 @@ class OrderController extends Controller
             return ApiResponse::error('Item tidak termasuk dalam pesanan ini.', 422);
         }
 
-        if ($order->items()->count() === 1) {
-            return ApiResponse::error('Pesanan minimal memiliki satu item.', 422);
-        }
+        return DB::transaction(function () use ($order, $item) {
+            $order = Order::query()->lockForUpdate()->findOrFail($order->id);
+            if ($order->status !== 'pending') {
+                return ApiResponse::error('Item hanya bisa dihapus saat pesanan masih pending.', 422);
+            }
 
-        $item->delete();
-        $order->recalculateTotal();
+            $item = $order->items()->lockForUpdate()->findOrFail($item->id);
+            if ($order->items()->count() <= 1) {
+                return ApiResponse::error('Pesanan minimal memiliki satu item.', 422);
+            }
 
-        return ApiResponse::success(
-            new OrderResource($order->fresh()->load(['user', 'items.menu'])),
-            'Item pesanan berhasil dihapus.'
-        );
+            $menu = Menu::query()->lockForUpdate()->findOrFail($item->menu_id);
+            $menu->increment('stock', $item->quantity);
+            $item->delete();
+            $order->recalculateTotal();
+
+            return ApiResponse::success(
+                new OrderResource($order->fresh()->load(['user', 'items.menu'])),
+                'Item pesanan berhasil dihapus.'
+            );
+        });
     }
 
     public function cancel(Request $request, Order $order): JsonResponse
