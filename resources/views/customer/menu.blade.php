@@ -20,6 +20,13 @@
     </a>
 </div>
 </header>
+<div style="display:flex;justify-content:flex-end;padding:12px 3%">
+    <a href="{{ route('customer.tracking') }}"
+       style="background:#fff0e3;color:#ad4d13;padding:12px 20px;border-radius:12px;text-decoration:none;font-weight:bold">
+        Lacak Pesanan
+    </a>
+</div>
+
 
 <main>
 <section class="hero hero-with-food">

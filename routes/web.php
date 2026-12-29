@@ -140,3 +140,6 @@ Route::get('/admin/qr-umum', function (
     ]);
 
 })->middleware(['auth', 'admin'])->name('admin.qr.general');
+
+Route::view('/lacak-pesanan', 'customer.tracking')
+    ->name('customer.tracking');
