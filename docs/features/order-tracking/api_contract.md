@@ -1,4 +1,4 @@
-﻿# API Contract - Order Tracking
+# API Contract - Order Tracking
 
 ## Endpoint
 POST /api/guest/order-tracking
@@ -13,7 +13,7 @@ Tidak memerlukan login.
 
 ## Success Response - HTTP 200
 {
-  "status": true,
+  "status": "success",
   "message": "Pesanan ditemukan.",
   "data": {
     "order_code": "WEB-1234567890ABCDEF",

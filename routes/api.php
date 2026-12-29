@@ -91,3 +91,8 @@ Route::post('guest/checkout', [
     \App\Http\Controllers\Api\MobileGuestController::class,
     'generalCheckout'
 ])->middleware('throttle:20,1');
+
+Route::post('guest/order-tracking', [
+    \App\Http\Controllers\Api\OrderTrackingController::class,
+    'track'
+])->middleware('throttle:10,1,order-tracking-');
