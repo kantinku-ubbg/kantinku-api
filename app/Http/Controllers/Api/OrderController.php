@@ -298,7 +298,7 @@ class OrderController extends Controller
             'status' => $order->status,
             'order_type' => $order->order_type,
             'created_at' => $order->created_at?->toIso8601String(),
-            'customer' => $order->user->name,
+            'customer' => ($order->user?->name ?? $order->customer_name ?? "Pelanggan"),
             'lines' => $order->items->map(fn (OrderItem $item) => [
                 'menu' => $item->menu->name,
                 'quantity' => $item->quantity,
