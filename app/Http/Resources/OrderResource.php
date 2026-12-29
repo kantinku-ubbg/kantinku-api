@@ -23,7 +23,11 @@ class OrderResource extends JsonResource
             'total_price' => $this->total_price,
             'total_price_formatted' => 'Rp '.number_format($this->total_price, 0, ',', '.'),
             'note' => $this->note,
-            'customer' => new UserResource($this->whenLoaded('user')),
+            'customer_name' => $this->customer_name,
+            'dining_table_id' => $this->dining_table_id,
+            'customer' => $this->user_id === null
+                ? null
+                : new UserResource($this->whenLoaded('user')),
             'items' => OrderItemResource::collection($this->whenLoaded('items')),
             'created_at' => $this->created_at?->toIso8601String(),
             'updated_at' => $this->updated_at?->toIso8601String(),

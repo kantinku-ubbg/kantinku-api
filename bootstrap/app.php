@@ -72,6 +72,6 @@ return Application::configure(basePath: dirname(__DIR__))
                 'status' => 'error',
                 'message' => $e->getMessage() ?: 'Terjadi kesalahan pada permintaan.',
                 'data' => null,
-            ], $e->getStatusCode());
+            ], $e->getStatusCode(), $e->getHeaders());
         });
     })->create();

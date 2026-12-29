@@ -1,0 +1,92 @@
+Transkripsi keluaran terminal asli, 20 Desember 2026
+Perintah: php artisan route:list --path=api -v
+
+  GET|HEAD  api ..................................................................... routes/api.php:19
+            ⇂ api
+  POST      api/auth/login ................................................... Api\AuthController@login
+            ⇂ api
+  POST      api/auth/logout ................................................. Api\AuthController@logout
+            ⇂ api
+            ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+  GET|HEAD  api/auth/me ......................................................... Api\AuthController@me
+            ⇂ api
+            ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+  PUT       api/auth/password ....................................... Api\AuthController@changePassword
+            ⇂ api
+            ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+  PUT       api/auth/profile ......................................... Api\AuthController@updateProfile
+            ⇂ api
+            ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+  POST      api/auth/register ............................................. Api\AuthController@register
+            ⇂ api
+  GET|HEAD  api/categories ............................................... Api\CategoryController@index
+            ⇂ api
+  POST      api/categories ............................................... Api\CategoryController@store
+            ⇂ api
+            ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+            ⇂ App\Http\Middleware\EnsureUserIsAdmin
+  GET|HEAD  api/categories/{category} ..................................... Api\CategoryController@show
+            ⇂ api
+  PUT       api/categories/{category} ................................... Api\CategoryController@update
+            ⇂ api
+            ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+            ⇂ App\Http\Middleware\EnsureUserIsAdmin
+  DELETE    api/categories/{category} .................................. Api\CategoryController@destroy
+            ⇂ api
+            ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+            ⇂ App\Http\Middleware\EnsureUserIsAdmin
+  GET|HEAD  api/categories/{category}/menus .............................. Api\CategoryController@menus
+            ⇂ api
+  GET|HEAD  api/menus ........................................................ Api\MenuController@index
+            ⇂ api
+  POST      api/menus ........................................................ Api\MenuController@store
+            ⇂ api
+            ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+            ⇂ App\Http\Middleware\EnsureUserIsAdmin
+  GET|HEAD  api/menus/{menu} .................................................. Api\MenuController@show
+            ⇂ api
+  PUT       api/menus/{menu} ................................................ Api\MenuController@update
+            ⇂ api
+            ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+            ⇂ App\Http\Middleware\EnsureUserIsAdmin
+  DELETE    api/menus/{menu} ............................................... Api\MenuController@destroy
+            ⇂ api
+            ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+            ⇂ App\Http\Middleware\EnsureUserIsAdmin
+  GET|HEAD  api/orders ...................................................... Api\OrderController@index
+            ⇂ api
+            ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+  POST      api/orders ...................................................... Api\OrderController@store
+            ⇂ api
+            ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+  GET|HEAD  api/orders/summary ............................................ Api\OrderController@summary
+            ⇂ api
+            ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+  GET|HEAD  api/orders/{order} ............................................... Api\OrderController@show
+            ⇂ api
+            ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+  DELETE    api/orders/{order} ............................................ Api\OrderController@destroy
+            ⇂ api
+            ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+  PATCH     api/orders/{order}/cancel ...................................... Api\OrderController@cancel
+            ⇂ api
+            ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+  POST      api/orders/{order}/items ...................................... Api\OrderController@addItem
+            ⇂ api
+            ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+  PUT       api/orders/{order}/items/{item} ............................ Api\OrderController@updateItem
+            ⇂ api
+            ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+  DELETE    api/orders/{order}/items/{item} ............................ Api\OrderController@removeItem
+            ⇂ api
+            ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+  GET|HEAD  api/orders/{order}/receipt .................................... Api\OrderController@receipt
+            ⇂ api
+            ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+  PATCH     api/orders/{order}/status ................................ Api\OrderController@updateStatus
+            ⇂ api
+            ⇂ Illuminate\Auth\Middleware\Authenticate:sanctum
+            ⇂ App\Http\Middleware\EnsureUserIsAdmin
+
+                                                                                    Showing [29] routes
+

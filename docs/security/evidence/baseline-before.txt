@@ -1,0 +1,25 @@
+Transkripsi hasil terminal asli yang diberikan kelompok, 20 Desember 2026.
+Catatan: uji pertama detail menu salah memakai ID dan mendapat 404.
+Hanya fixture pengujian dikoreksi menggunakan slug; kode aplikasi belum diubah.
+
+php artisan test
+PASS Tests\Unit\ExampleTest
+PASS Tests\Feature\ExampleTest
+PASS Tests\Feature\OrderCancelStockTest
+PASS Tests\Feature\OrderQuantityStockTest
+Tests: 4 passed (15 assertions)
+Duration: 2.55s
+
+php artisan test --filter SecurityBaselineTest
+PASS Tests\Feature\SecurityBaselineTest
+  baseline login and profile
+  baseline categories
+  baseline menu list and detail
+  baseline create order
+  baseline order history and detail
+Tests: 5 passed (32 assertions)
+Duration: 2.40s
+
+php artisan test (sebelum patch keamanan)
+Tests: 3 failed, 9 passed (61 assertions)
+Duration: 4.63s

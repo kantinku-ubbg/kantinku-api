@@ -1,0 +1,898 @@
+:root{
+    --orange:#f97316;
+    --dark:#242424;
+    --cream:#fff4e7;
+    --border:#eee7df;
+}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:#faf9f6;color:var(--dark);font-family:'Segoe UI',Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+header{background:white;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.nav{max-width:1400px;margin:auto;padding:16px 30px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--dark);font-size:26px;font-weight:800}
+.logo{background:var(--orange);color:white;border-radius:14px;width:48px;height:48px;display:grid;place-items:center}
+.brand small{display:block;font-size:10px;letter-spacing:2px}
+.orange{color:#c2410c}
+.cart-link{background:var(--cream);color:#c2410c;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:600}
+main{max-width:1400px;margin:auto;padding:28px 30px}
+.hero{background:linear-gradient(120deg,#c2410c,#fb923c);color:white;padding:44px;border-radius:28px;position:relative;overflow:hidden;min-height:290px}
+.hero>div:first-child{position:relative;z-index:2}
+.tag{font-size:12px;letter-spacing:3px;font-weight:700}
+.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.1;margin:15px 0}
+.hero p{line-height:1.6}
+.hero-btn{display:inline-block;background:white;color:#c2410c;padding:14px 22px;border-radius:12px;text-decoration:none;font-weight:700;margin-top:10px}
+.hero-icon{position:absolute;right:8%;top:10%;font-size:220px;opacity:.25}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:26px;margin-top:32px;align-items:start}
+.heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px}
+.heading h2{margin:6px 0;font-size:30px}
+.heading small{font-weight:700;letter-spacing:2px}
+.heading span,.muted{color:#777;font-size:14px}
+#search{width:100%;padding:16px;border:1px solid var(--border);border-radius:14px;outline-color:var(--orange)}
+.categories{display:flex;gap:8px;overflow:auto;padding:18px 0}
+.category{background:white;border:1px solid var(--border);padding:10px 16px;border-radius:30px;white-space:nowrap;font-size:13px}
+.category.active{background:var(--orange);color:white;border-color:var(--orange)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.menu-card{background:white;border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:.2s}
+.menu-card:hover{transform:translateY(-4px);box-shadow:0 10px 25px #00000012}
+.food-image{height:165px;background:linear-gradient(135deg,#ffedd5,#fed7aa);position:relative;display:grid;place-items:center}
+.food-image>span{font-size:60px}
+.food-image img{position:absolute;width:100%;height:100%;object-fit:cover}
+.stock{position:absolute;top:12px;left:12px;background:white;color:#15803d;border-radius:20px;padding:6px 10px;font-size:11px;z-index:2}
+.menu-body{padding:16px}
+.menu-body h3{font-size:17px;margin:8px 0}
+.menu-body p{font-size:13px;color:#777;line-height:1.5;min-height:40px}
+.price-row{display:flex;justify-content:space-between;align-items:center;gap:5px;color:#c2410c}
+.add{border:0;border-radius:12px;width:38px;height:38px;background:var(--orange);color:white;font-size:25px}
+aside{background:white;border:1px solid var(--border);border-radius:22px;padding:24px;position:sticky;top:100px}
+aside h2{margin:0;font-size:23px}
+.empty{text-align:center;color:#888;padding:35px 0}
+.cart-item{border-bottom:1px solid var(--border);padding:14px 0;font-size:14px}
+.cart-row{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:5px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{border:0;background:var(--cream);color:#c2410c;border-radius:8px;width:28px;height:28px}
+.total{display:flex;justify-content:space-between;border-top:1px dashed var(--border);padding:20px 0;font-size:14px}
+.total strong{color:#c2410c}
+#checkout{width:100%;padding:15px;border:0;border-radius:12px;background:var(--orange);color:white;font-weight:700}
+.note{text-align:center;color:#888;font-size:11px}
+footer{text-align:center;color:#888;padding:30px;font-size:13px}
+#catalog,#cart{scroll-margin-top:100px}
+[hidden]{display:none!important}
+@media(max-width:1100px){
+.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:800px){
+.layout{grid-template-columns:1fr}
+aside{position:static}
+main,.nav{padding:16px}
+.hero{padding:28px}
+.hero-icon{right:-20px;font-size:150px}
+}
+@media(max-width:480px){
+.menu-grid{gap:10px}
+.food-image{height:120px}
+.menu-body{padding:12px}
+.menu-body h3{font-size:14px}
+.price-row strong{font-size:13px}
+.brand{font-size:22px}
+.cart-link{font-size:12px;padding:10px}
+}
+
+/* Penyempurnaan desain Kantinku */
+
+.hero {
+    min-height: 250px;
+    padding: 30px 40px;
+    border-radius: 24px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 4vw, 46px);
+}
+
+.hero-icon {
+    font-size: 180px;
+}
+
+.menu-card {
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.04);
+}
+
+.food-image {
+    height: 190px;
+}
+
+.menu-body {
+    padding: 18px;
+}
+
+.add {
+    transition: .2s;
+}
+
+.add:hover:not(:disabled) {
+    background: #c2410c;
+    transform: scale(1.08);
+}
+
+.category:hover {
+    border-color: #f97316;
+}
+
+@media(max-width:800px) {
+    .hero {
+        min-height: 210px;
+        padding: 24px;
+    }
+
+    .hero-icon {
+        font-size: 110px;
+    }
+
+    .food-image {
+        height: 140px;
+    }
+}
+
+
+.table-banner {
+    margin-top: 24px;
+    border: 1px solid #fed7aa;
+    background: #fff7ed;
+    padding: 20px 24px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.table-banner small {
+    font-size: 11px;
+    color: #c2410c;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.table-banner h3 {
+    font-size: 24px;
+    margin: 5px 0;
+}
+
+.table-banner p {
+    color: #777;
+    font-size: 13px;
+    margin: 0;
+}
+
+.table-active {
+    background: #dcfce7;
+    color: #15803d;
+    padding: 8px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+
+.checkout-dialog {
+    width: min(460px, 92vw);
+    border: none;
+    border-radius: 24px;
+    padding: 26px;
+    box-shadow: 0 20px 70px #0003;
+    color: #242424;
+}
+
+.checkout-dialog::backdrop {
+    background: rgba(0,0,0,.5);
+}
+
+.checkout-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.checkout-header h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+#closeCheckout {
+    border: 0;
+    background: #f5f5f5;
+    border-radius: 10px;
+    width: 34px;
+    height: 34px;
+    font-size: 24px;
+}
+
+.checkout-table {
+    background: #fff4e7;
+    color: #c2410c;
+    padding: 12px;
+    border-radius: 12px;
+    margin: 18px 0;
+    font-weight: 700;
+}
+
+.checkout-dialog label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin: 16px 0 8px;
+}
+
+.checkout-dialog input,
+.checkout-dialog textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    font: inherit;
+    outline-color: #f97316;
+}
+
+.checkout-dialog textarea {
+    min-height: 95px;
+    resize: vertical;
+}
+
+.checkout-dialog .total {
+    margin-top: 20px;
+}
+
+#submitOrder {
+    width: 100%;
+    border: 0;
+    padding: 15px;
+    background: #f97316;
+    color: white;
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+#checkoutMessage {
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 600;
+}
+
+/* AUTO FOOD CATALOG */
+
+.food-image {
+    height: auto;
+    aspect-ratio: 4/3;
+}
+
+.hero-with-food {
+    min-height: 245px;
+    padding: 28px 36px;
+    background: linear-gradient(120deg,#9a3412,#ea580c,#fb923c);
+}
+
+.hero-with-food h1 {
+    font-size: clamp(28px,4vw,44px);
+}
+
+.hero-with-food > div:first-child {
+    max-width: 60%;
+}
+
+.hero-with-food .hero-icon {
+    width: 30%;
+    height: auto;
+    aspect-ratio: 4/3;
+    top: 50%;
+    right: 4%;
+    transform: translateY(-50%);
+    font-size: 0;
+    opacity: 1;
+    border-radius: 20px;
+    background-image: url('../images/menu-catalog.png');
+    background-size: 400% 400%;
+    background-position: 100% 100%;
+    box-shadow: 0 15px 30px #0003;
+}
+
+@media(max-width:700px) {
+    .hero-with-food {
+        padding: 22px;
+        min-height: auto;
+    }
+    .hero-with-food > div:first-child {
+        max-width: 100%;
+    }
+    .hero-with-food .hero-icon {
+        display: none;
+    }
+}
+
+.has-catalog[data-slug="ayam-geprek-sambal-ijo"] {
+    background-image: url('../images/menu-catalog.png');
+    background-size: 400% 400%;
+    background-position: 0% 0%;
+    background-repeat: no-repeat;
+}
+
+.has-catalog[data-slug="ayam-geprek-sambal-ijo"] > span {
+    display: none;
+}
+
+.has-catalog[data-slug="es-jeruk-peras"] {
+    background-image: url('../images/menu-catalog.png');
+    background-size: 400% 400%;
+    background-position: 33.333% 0%;
+    background-repeat: no-repeat;
+}
+
+.has-catalog[data-slug="es-jeruk-peras"] > span {
+    display: none;
+}
+
+.has-catalog[data-slug="es-teh-manis"] {
+    background-image: url('../images/menu-catalog.png');
+    background-size: 400% 400%;
+    background-position: 66.666% 0%;
+    background-repeat: no-repeat;
+}
+
+.has-catalog[data-slug="es-teh-manis"] > span {
+    display: none;
+}
+
+.has-catalog[data-slug="jus-alpukat"] {
+    background-image: url('../images/menu-catalog.png');
+    background-size: 400% 400%;
+    background-position: 100% 0%;
+    background-repeat: no-repeat;
+}
+
+.has-catalog[data-slug="jus-alpukat"] > span {
+    display: none;
+}
+
+.has-catalog[data-slug="kentang-goreng"] {
+    background-image: url('../images/menu-catalog.png');
+    background-size: 400% 400%;
+    background-position: 0% 33.333%;
+    background-repeat: no-repeat;
+}
+
+.has-catalog[data-slug="kentang-goreng"] > span {
+    display: none;
+}
+
+.has-catalog[data-slug="kopi-hitam"] {
+    background-image: url('../images/menu-catalog.png');
+    background-size: 400% 400%;
+    background-position: 33.333% 33.333%;
+    background-repeat: no-repeat;
+}
+
+.has-catalog[data-slug="kopi-hitam"] > span {
+    display: none;
+}
+
+.has-catalog[data-slug="mie-ayam-bakso"] {
+    background-image: url('../images/menu-catalog.png');
+    background-size: 400% 400%;
+    background-position: 66.666% 33.333%;
+    background-repeat: no-repeat;
+}
+
+.has-catalog[data-slug="mie-ayam-bakso"] > span {
+    display: none;
+}
+
+.has-catalog[data-slug="nasi-goreng-kampung"] {
+    background-image: url('../images/menu-catalog.png');
+    background-size: 400% 400%;
+    background-position: 100% 33.333%;
+    background-repeat: no-repeat;
+}
+
+.has-catalog[data-slug="nasi-goreng-kampung"] > span {
+    display: none;
+}
+
+.has-catalog[data-slug="paket-geprek-jeruk"] {
+    background-image: url('../images/menu-catalog.png');
+    background-size: 400% 400%;
+    background-position: 0% 66.666%;
+    background-repeat: no-repeat;
+}
+
+.has-catalog[data-slug="paket-geprek-jeruk"] > span {
+    display: none;
+}
+
+.has-catalog[data-slug="paket-mie-teh-tarik"] {
+    background-image: url('../images/menu-catalog.png');
+    background-size: 400% 400%;
+    background-position: 33.333% 66.666%;
+    background-repeat: no-repeat;
+}
+
+.has-catalog[data-slug="paket-mie-teh-tarik"] > span {
+    display: none;
+}
+
+.has-catalog[data-slug="paket-nasi-es-teh"] {
+    background-image: url('../images/menu-catalog.png');
+    background-size: 400% 400%;
+    background-position: 66.666% 66.666%;
+    background-repeat: no-repeat;
+}
+
+.has-catalog[data-slug="paket-nasi-es-teh"] > span {
+    display: none;
+}
+
+.has-catalog[data-slug="pisang-goreng-keju"] {
+    background-image: url('../images/menu-catalog.png');
+    background-size: 400% 400%;
+    background-position: 100% 66.666%;
+    background-repeat: no-repeat;
+}
+
+.has-catalog[data-slug="pisang-goreng-keju"] > span {
+    display: none;
+}
+
+.has-catalog[data-slug="tahu-crispy"] {
+    background-image: url('../images/menu-catalog.png');
+    background-size: 400% 400%;
+    background-position: 0% 100%;
+    background-repeat: no-repeat;
+}
+
+.has-catalog[data-slug="tahu-crispy"] > span {
+    display: none;
+}
+
+.has-catalog[data-slug="teh-tarik"] {
+    background-image: url('../images/menu-catalog.png');
+    background-size: 400% 400%;
+    background-position: 33.333% 100%;
+    background-repeat: no-repeat;
+}
+
+.has-catalog[data-slug="teh-tarik"] > span {
+    display: none;
+}
+
+
+/* FINAL VISUAL DESIGN */
+
+body {
+    background: #faf8f4;
+    color: #25221f;
+}
+
+header {
+    box-shadow: 0 4px 20px rgba(0,0,0,.035);
+}
+
+.nav {
+    padding-top: 14px;
+    padding-bottom: 14px;
+}
+
+.logo {
+    background: linear-gradient(145deg,#fb923c,#ea580c);
+    box-shadow: 0 6px 16px #f9731630;
+}
+
+.hero-with-food {
+    border-radius: 26px;
+    box-shadow: 0 10px 30px #c2410c18;
+}
+
+.hero-btn {
+    transition: .2s;
+}
+
+.hero-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px #0002;
+}
+
+.heading h2 {
+    font-size: 30px;
+    letter-spacing: -.8px;
+}
+
+#search {
+    background: white;
+    border: 1px solid #e9e2dc;
+    box-shadow: 0 4px 12px #00000004;
+}
+
+.categories {
+    gap: 10px;
+    padding: 18px 0;
+}
+
+.category {
+    font-weight: 600;
+    transition: .2s;
+}
+
+.category.active {
+    box-shadow: 0 4px 12px #f9731630;
+}
+
+.menu-grid {
+    gap: 18px;
+}
+
+.menu-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #eee9e3;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px #00000005;
+}
+
+.menu-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px #00000010;
+}
+
+.menu-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 16px;
+}
+
+.menu-body h3 {
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+.menu-body p {
+    color: #777;
+    flex: 1;
+}
+
+.price-row {
+    margin-top: 12px;
+}
+
+.add {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(145deg,#fb923c,#ea580c);
+    box-shadow: 0 4px 12px #f9731625;
+}
+
+aside#cart {
+    border-radius: 24px;
+    box-shadow: 0 8px 30px #00000006;
+}
+
+#checkout {
+    background: linear-gradient(120deg,#ea580c,#f97316);
+    border-radius: 14px;
+}
+
+.stock {
+    box-shadow: 0 3px 10px #00000012;
+    font-weight: 600;
+}
+
+@media(max-width:600px) {
+    main {
+        padding: 12px;
+    }
+
+    .hero-with-food {
+        border-radius: 20px;
+        padding: 22px;
+    }
+
+    .hero-with-food h1 {
+        font-size: 28px;
+    }
+
+    .menu-grid {
+        gap: 12px;
+    }
+
+    .menu-body {
+        padding: 12px;
+    }
+
+    .menu-body h3 {
+        font-size: 15px;
+    }
+
+    .menu-body p {
+        font-size: 12px;
+    }
+
+    .add {
+        width: 34px;
+        height: 34px;
+    }
+}
+
+
+/* KANTINKU RESPONSIVE V3 */
+
+body {
+    background: #faf8f4;
+    color: #25221f;
+}
+
+main {
+    max-width: 1440px;
+    padding: 22px 28px;
+}
+
+.hero-with-food {
+    min-height: 215px;
+    padding: 26px 32px;
+    border-radius: 22px;
+}
+
+.hero-with-food h1 {
+    font-size: clamp(28px,3.1vw,42px);
+    letter-spacing: -1px;
+    margin: 10px 0;
+}
+
+.hero-with-food p {
+    margin: 12px 0;
+}
+
+.hero-with-food .hero-icon {
+    width: 26%;
+    max-width: 260px;
+    border-radius: 16px;
+}
+
+.hero-btn {
+    padding: 11px 18px;
+    font-size: 14px;
+}
+
+.layout {
+    grid-template-columns: minmax(0,1fr) 300px;
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.heading {
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.heading h2 {
+    font-size: 26px;
+}
+
+.heading small {
+    display: none;
+}
+
+#search {
+    padding: 14px 17px;
+    border-radius: 12px;
+}
+
+.categories {
+    padding: 14px 0;
+    gap: 8px;
+}
+
+.category {
+    font-size: 13px;
+    padding: 9px 14px;
+}
+
+.menu-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 14px;
+}
+
+.menu-card {
+    border-radius: 16px;
+    min-width: 0;
+}
+
+.food-image {
+    height: auto;
+    aspect-ratio: 4/3;
+}
+
+.menu-body {
+    padding: 13px;
+}
+
+.menu-body h3 {
+    font-size: 15px;
+    margin: 6px 0;
+}
+
+.menu-body p {
+    font-size: 12px;
+    min-height: 36px;
+    line-height: 1.5;
+}
+
+.price-row strong {
+    font-size: 15px;
+}
+
+.add {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.stock {
+    font-size: 10px;
+    top: 10px;
+    left: 10px;
+}
+
+aside#cart {
+    padding: 20px;
+    border-radius: 20px;
+    top: 96px;
+}
+
+aside#cart h2 {
+    font-size: 22px;
+}
+
+#cartItems {
+    max-height: 45vh;
+    overflow-y: auto;
+}
+
+#checkout {
+    padding: 13px;
+    font-size: 14px;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #fdba74;
+    outline-offset: 3px;
+}
+
+@media(min-width:1200px) {
+    .menu-grid {
+        grid-template-columns: repeat(4,minmax(0,1fr));
+    }
+}
+
+@media(max-width:1000px) {
+    .layout {
+        grid-template-columns: minmax(0,1fr) 270px;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:800px) {
+
+    body {
+        padding-bottom: 80px;
+    }
+
+    main {
+        padding: 14px;
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 12px;
+    }
+
+    .hero-with-food {
+        min-height: auto;
+        padding: 22px;
+    }
+
+    aside#cart {
+        position: static;
+    }
+
+    #cartItems {
+        max-height: none;
+    }
+
+    .cart-link {
+        position: fixed;
+        bottom: 16px;
+        bottom: calc(16px + env(safe-area-inset-bottom));
+        left: 16px;
+        right: 16px;
+
+        background: #ea580c;
+        color: white;
+
+        padding: 15px;
+        border-radius: 15px;
+
+        text-align: center;
+        font-weight: 700;
+        font-size: 15px;
+
+        box-shadow: 0 8px 28px #c2410c45;
+        z-index: 90;
+    }
+}
+
+@media(max-width:420px) {
+
+    .menu-body {
+        padding: 10px;
+    }
+
+    .menu-body h3 {
+        font-size: 13px;
+    }
+
+    .menu-body p {
+        font-size: 11px;
+    }
+
+    .price-row strong {
+        font-size: 12px;
+    }
+
+    .add {
+        width: 30px;
+        height: 32px;
+        font-size: 22px;
+    }
+
+    .hero-with-food h1 {
+        font-size: 26px;
+    }
+
+    .heading h2 {
+        font-size: 23px;
+    }
+}
+
+
+/* GENERAL CHECKOUT STYLE */
+
+.checkout-dialog {
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.checkout-dialog select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #e2dcd6;
+    border-radius: 12px;
+    background: #fff;
+    color: #242424;
+    font: inherit;
+    outline-color: #f97316;
+}
+
+#tableSelectGroup[hidden] {
+    display: none;
+}

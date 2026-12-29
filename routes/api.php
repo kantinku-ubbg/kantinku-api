@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| API Routes — Kantinku UBBG
+| API Routes â€” Kantinku UBBG
 |--------------------------------------------------------------------------
 | Semua response memakai envelope {status, message, data} + meta pagination.
 | Endpoint publik: katalog menu & kategori.
@@ -25,7 +25,7 @@ Route::get('/', fn () => ApiResponse::success([
 // ---------- Autentikasi ----------
 Route::prefix('auth')->group(function () {
     Route::post('register', [AuthController::class, 'register']);
-    Route::post('login', [AuthController::class, 'login']);
+    Route::post('login', [AuthController::class, 'login'])->middleware('throttle:5,1');
 
     Route::middleware('auth:sanctum')->group(function () {
         Route::get('me', [AuthController::class, 'me']);
@@ -69,3 +69,25 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::patch('orders/{order}/status', [OrderController::class, 'updateStatus']);
     });
 });
+
+Route::get('guest/tables/{token}', [
+    \App\Http\Controllers\Api\MobileGuestController::class,
+    'table'
+]);
+
+Route::post('guest/tables/{token}/checkout', [
+    \App\Http\Controllers\Api\MobileGuestController::class,
+    'checkout'
+])->middleware('throttle:20,1');
+
+
+
+Route::get('guest/tables', [
+    \App\Http\Controllers\Api\MobileGuestController::class,
+    'tables'
+]);
+
+Route::post('guest/checkout', [
+    \App\Http\Controllers\Api\MobileGuestController::class,
+    'generalCheckout'
+])->middleware('throttle:20,1');

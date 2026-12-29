@@ -1,0 +1,41 @@
+Transkripsi hasil terminal asli yang diberikan kelompok, 20 Desember 2026.
+Pengujian setelah ketiga patch diaplikasikan:
+
+PASS Tests\Feature\SecurityAttackTest
+  login attempts are rate limited
+Tests: 1 passed (7 assertions)
+[security/pertemuan-12 289d959] fix: limit login attempts
+
+PASS Tests\Feature\SecurityAttackTest
+  add item cannot exceed available stock
+Tests: 1 passed (8 assertions)
+[security/pertemuan-12 62a5cdf] fix: validate stock when adding order items
+
+PASS Tests\Feature\SecurityAttackTest
+  paid order items cannot be removed
+Tests: 1 passed (9 assertions)
+[security/pertemuan-12 87e1f36] fix: protect paid orders and restore removed stock
+
+php artisan test
+PASS Tests\Unit\ExampleTest
+PASS Tests\Feature\ExampleTest
+PASS Tests\Feature\OrderCancelStockTest
+PASS Tests\Feature\OrderQuantityStockTest
+PASS Tests\Feature\SecurityAttackTest
+  login attempts are rate limited
+  add item cannot exceed available stock
+  paid order items cannot be removed
+PASS Tests\Feature\SecurityBaselineTest
+  baseline login and profile
+  baseline categories
+  baseline menu list and detail
+  baseline create order
+  baseline order history and detail
+Tests: 12 passed (71 assertions)
+Duration: 4.15s
+
+git log -4 --oneline
+87e1f36 (HEAD -> security/pertemuan-12) fix: protect paid orders and restore removed stock
+62a5cdf fix: validate stock when adding order items
+289d959 fix: limit login attempts
+239936b test: establish security baseline and attack checks
